@@ -133,7 +133,7 @@ def create_app(config: WorkerConfig, backend: Backend | None = None) -> FastAPI:
             person = _decode(await person_file.read(), "person")
             garment = _decode(await garment_file.read(), "garment")
         except ValueError as exc:
-            return _error(422, str(exc))
+            return _error(400, str(exc))
 
         def _run() -> bytes:
             with gpu_lock:
