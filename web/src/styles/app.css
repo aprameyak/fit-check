@@ -81,6 +81,19 @@
   border-radius: 50%;
 }
 
+.chip-flag::before {
+  content: "✓";
+}
+
+.chip-flag.is-off {
+  border-style: dashed;
+  color: var(--fg-2);
+}
+
+.chip-flag.is-off::before {
+  content: "✕";
+}
+
 .chip-blank {
   min-width: 64px;
   min-height: 32px;
