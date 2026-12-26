@@ -14,6 +14,7 @@ interface Chip {
   key: string;
   text: string;
   swatch?: string;
+  flag?: boolean;
 }
 
 function chipsFor(tags: GarmentTags): Chip[] {
@@ -22,7 +23,7 @@ function chipsFor(tags: GarmentTags): Chip[] {
     { key: "color", text: tags.color_family, swatch: swatchFor(tags.color_family) },
     { key: "pattern", text: tags.pattern },
     { key: "warmth", text: `warmth ${tags.warmth}/5` },
-    { key: "waterproof", text: tags.waterproof ? "waterproof" : "not waterproof" },
+    { key: "waterproof", text: tags.waterproof ? "waterproof" : "not waterproof", flag: tags.waterproof },
     { key: "formality", text: dressCode(tags.formality) },
   ];
 }
@@ -50,7 +51,7 @@ export function TagChips({ tags }: { tags: GarmentTags | null }): ReactNode {
         {chipsFor(tags).map((chip, i) => (
           <li
             key={chip.key}
-            className="chip"
+            className={chip.flag === undefined ? "chip" : `chip chip-flag${chip.flag ? "" : " is-off"}`}
             style={{ "--i": i } as CSSProperties}
           >
             {chip.swatch !== undefined && (
