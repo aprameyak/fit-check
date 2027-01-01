@@ -74,12 +74,3 @@ export async function mockCloset(owner: string): Promise<Garment[]> {
   return allGarments.filter((g) => g.owner === owner);
 }
 
-/** Check if backend is available. */
-export async function isBackendAvailable(): Promise<boolean> {
-  try {
-    const response = await fetch("/api/health", { signal: AbortSignal.timeout(2000) });
-    return response.ok;
-  } catch {
-    return false;
-  }
-}

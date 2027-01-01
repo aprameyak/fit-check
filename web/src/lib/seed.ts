@@ -104,11 +104,3 @@ async function openDb(): Promise<IDBDatabase> {
   });
 }
 
-/** Clear all seed data. */
-export async function clearSeedData(): Promise<void> {
-  writeSetting(SEED_KEY, "no");
-  writeSetting("fitcheck.personConsent", "no");
-  writeSetting("fitcheck.demoClotheLoaded", "no");
-  writeSetting("fitcheck.welcomed", "no");
-  console.log("[seed] Demo data cleared");
-}
